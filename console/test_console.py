@@ -8,7 +8,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     b=p.chromium.launch(channel='msedge')
-    a=b.new_page(viewport={'width':1440,'height':990})
+    a=b.new_page(viewport={'width':1600,'height':900})
     errors=[]
     a.on('pageerror',lambda e:errors.append(str(e)))
     a.goto('http://127.0.0.1:'+str(server.server_port))
@@ -35,7 +35,10 @@ with sync_playwright() as p:
     assert left==a.evaluate('remaining')
     a.click('#pause')
     a.wait_for_timeout(600)
-    a.screenshot(path='../vedio/control.png',full_page=True)
+    bounds=a.evaluate("Array.from(document.querySelectorAll('article'),el=>el.getBoundingClientRect().bottom)")
+    print(bounds)
+    assert max(bounds)<=900
+    a.screenshot(path='../vedio/control.png')
     a.wait_for_function("phase==='换场'")
     a.wait_for_function("selected===1",timeout=7500)
     a.click('#abort')
