@@ -1,0 +1,10 @@
+import subprocess,sys,os,imageio_ffmpeg
+from pathlib import Path
+os.chdir(Path(__file__).resolve().parent)
+def encode(src,out):
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-y','-framerate','24','-i',src,'-vf','scale=1280:720','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart',out],check=True)
+if not Path('canvas.mp4').exists():
+    subprocess.run([sys.executable,'capture.py'],check=True)
+    encode('frames/%04d.jpg','canvas.mp4')
+subprocess.run([r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe','-b','--python-exit-code','1','-P','edit.py'],check=True)
+encode('output/%04d.png','NoiseFest.mp4')

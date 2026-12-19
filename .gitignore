@@ -1,0 +1,7 @@
+*.log
+*.blend1
+**/.vscode/
+**/.pio/
+**/__pycache__/
+vedio/frames/
+vedio/output/

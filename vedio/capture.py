@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import base64
+root=Path(__file__).resolve().parent
+frames=root/'frames'
+frames.mkdir(exist_ok=True)
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='msedge')
+    page=browser.new_page()
+    page.goto((root.parent/'console/stage.html').as_uri()+'?render')
+    for i in range(480):
+        data=page.evaluate("""i=>{
+          let t=i/24,v=.62+.19*Math.sin(t*3)+.12*Math.cos(t*7)+.06*Math.sin(t*14)
+          draw({mode:'DEMO    /    模拟演示',level:v,left:20000-i*1000/24,theme:t<7?0:t<13?1:t<18?2:0,
+          name:'超频小队',score:70.3+2*Math.sin(t*2)/(1+t),peak:83.42,
+          top:[{name:'声波引擎',score:72.83},{name:'极光计划',score:68.19},{name:'边缘玩家',score:63.07}]},t)
+          return c.toDataURL('image/jpeg',.96).split(',')[1]
+        }""",i)
+        (frames/f'{i:04}.jpg').write_bytes(base64.b64decode(data))
+    browser.close()
