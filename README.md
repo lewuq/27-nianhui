@@ -55,6 +55,18 @@
 - 每块板用 PC9 / PC8、1024 点 DMA，完成后停采、复制并重启，处理与下一次采集重叠，块间有短暂间隙。每块去直流，累计平方和，约 40 ms 上报一次。参见 [Seeed 麦克风示例](https://wiki.seeedstudio.com/xiao_mg24_sense_built_in_sensor/)。
 - 主机约每 40 ms 读取各路最近值，逐路减底噪功率并截零，三路等权平均得到 P。按有效比赛时间加权平均得到 M。积分为 **20 log₁₀(1 + √M)**，峰值取单次融合 P 换算后的最大值。按未舍入积分降序。相对积分适合现场游戏，无法代表校准声压级或人耳主观响度。三路没有硬件同步，不提供定位或录音。
 
+## 双色圆角外壳 / Two-tone enclosure
+
+![MG24 Sense 外壳](3D-Machine/housing.png)
+
+[双色 3MF](3D-Machine/MG24.3mf) · [STEP 装配](3D-Machine/MG24.step) · [底壳 STL](3D-Machine/Base.stl) · [单色上盖 STL](3D-Machine/Cover.stl) · [青色上盖](3D-Machine/Cover-cyan.stl) · [蓝色声纹](3D-Machine/Wave-blue.stl) · [参数源码](3D-Machine/model.py)
+
+- 每套装一块无排针 MG24 Sense，共打印三套。外形 26.4 × 28.8 × 10.6 mm，外角 R3.8，边缘倒角 0.85 mm。按 [Seeed 官方 KiCad 与 STEP](https://files.seeedstudio.com/wiki/XIAO_MG24/Getting_Start/XIAO_MG24_v1.0_KiCad_260114.zip) 定位，板槽单边留 0.25 mm。底壳承托，合盖后限位。
+- USB-C 窗 12.6 × 5.65 mm，R1.25。U 形圆头悬臂与上盖一体，槽宽 0.65 mm，弹片厚约 0.81 mm。蜂窝朝向麦克风。底部 4 颗 M2 × 6 mm 塑料自攻螺丝，建议头径 ≤4 mm、头高 ≤1.7 mm，底孔 Ø2.3，上盖导孔 Ø1.68。先轻拧试配。
+- 建议 PETG，0.4 mm 喷嘴、0.15 mm 层高，顶面向下打印。3MF 已分色，切片器若不继承颜色，请把青色上盖与蓝色声纹 STL 同时导入为同一对象的两个部件，保留原坐标。单色方案用 Cover.stl，顶面平整无双色纹。
+- 已检查封闭网格、3MF 回读及官方 STEP 所含实体的交叠。官方模型未完整表示小元件。请先打印一套，检查 USB 插头、按键回弹与触发、螺丝咬合以及装壳前后收音差异。还未实物试装。
+- Rebuild with Python and `pip install cadquery trimesh networkx lxml`, then `python 3D-Machine/model.py`. For optional collision checks place the official STEP at the project root as `reference.log`. Print one headerless-board sample first. Use four M2 × 6 mm plastic tapping screws from below. Verify clearance, button travel and acoustic response before printing the other two sets.
+
 ## NF1 USB serial
 
 115200 8N1，ASCII，每行 LF 结束。允许尾部追加字段，新格式请升级版本。接入点为 [receive()](console/control.js)。
