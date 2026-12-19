@@ -1,6 +1,6 @@
 ![SEEED Studio · NOISE FEST 2027 噪声节](docs/images/cover.png)
 
-<p align="center"><a href="video/noise-fest.mp4"><img src="docs/icons/play.svg" width="26" height="26" align="absmiddle" alt=""> <b>20 秒预告</b></a>　 <a href="#show"><img src="docs/icons/mix.svg" width="26" height="26" align="absmiddle" alt=""> <b>离线彩排</b></a>　 <a href="#input"><img src="docs/icons/chip.svg" width="26" height="26" align="absmiddle" alt=""> <b>硬件接线</b></a>　 <a href="#results"><img src="docs/icons/cup.svg" width="26" height="26" align="absmiddle" alt=""> <b>成绩导出</b></a>　 <a href="#case"><img src="docs/icons/box.svg" width="26" height="26" align="absmiddle" alt=""> <b>打印外壳</b></a>　 <a href="#english"><img src="docs/icons/code.svg" width="26" height="26" align="absmiddle" alt=""> <b>English</b></a></p>
+<p align="center"><a href="video/noise-fest.mp4"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/play-dark.svg"><img src="docs/icons/play.svg" width="22" height="22" align="absmiddle" alt=""></picture> <b>20 秒预告</b></a>　 <a href="#show"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/controls-dark.svg"><img src="docs/icons/controls.svg" width="22" height="22" align="absmiddle" alt=""></picture> <b>离线彩排</b></a>　 <a href="#input"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/board-dark.svg"><img src="docs/icons/board.svg" width="22" height="22" align="absmiddle" alt=""></picture> <b>硬件接线</b></a>　 <a href="#results"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/ranking-dark.svg"><img src="docs/icons/ranking.svg" width="22" height="22" align="absmiddle" alt=""></picture> <b>成绩导出</b></a>　 <a href="#case"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/enclosure-dark.svg"><img src="docs/icons/enclosure.svg" width="22" height="22" align="absmiddle" alt=""></picture> <b>打印外壳</b></a>　 <a href="#english"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/globe-dark.svg"><img src="docs/icons/globe.svg" width="22" height="22" align="absmiddle" alt=""></picture> <b>English</b></a></p>
 
 **三块麦克风，一块现场大屏。** 选手带着发声装置经过赛道，声浪随音量升高。裁判在另一块屏幕控制比赛，最后一秒结束，前三名自动上榜。
 
@@ -8,7 +8,7 @@
 
 <a id="stage"></a>
 
-## <img src="docs/icons/wave.svg" width="30" height="30" align="absmiddle" alt=""> 现场大屏　/　STAGE
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/wave-dark.svg"><img src="docs/icons/wave.svg" width="26" height="26" align="absmiddle" alt=""></picture> 现场大屏　/　STAGE
 
 **01　潮汐喷泉**　 ·　声浪抬升，粒子从浪尖喷出。
 
@@ -20,7 +20,7 @@
 
 <a id="show"></a>
 
-## <img src="docs/icons/mix.svg" width="30" height="30" align="absmiddle" alt=""> 中控彩排　/　CONTROL
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/controls-dark.svg"><img src="docs/icons/controls.svg" width="26" height="26" align="absmiddle" alt=""></picture> 中控彩排　/　CONTROL
 
 1. Windows 安装 Python 3 和 Edge 或 Chrome 后，双击 [console/start.bat](console/start.bat)。若默认浏览器不支持串口，复制 http://127.0.0.1:8727/ 到 Edge。运行时无需互联网，保留启动窗口。
 2. 先用 **模拟演示**。点「打开大屏」，将独立窗口拖到扩展屏并按 F11。中控与大屏使用同一个浏览器配置文件，只开一个中控，保持中控可见。
@@ -33,7 +33,7 @@
 
 <a id="results"></a>
 
-## <img src="docs/icons/cup.svg" width="30" height="30" align="absmiddle" alt=""> 成绩交接　/　RESULTS
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/ranking-dark.svg"><img src="docs/icons/ranking.svg" width="26" height="26" align="absmiddle" alt=""></picture> 成绩交接　/　RESULTS
 
 中控右侧「成绩榜」可导出当前模式所有已结算队伍。清榜前先下载。**正式交接只用 LIVE 文件**。以下文件直接来自演示榜下载测试。
 
@@ -52,7 +52,7 @@
 
 <a id="input"></a>
 
-## <img src="docs/icons/chip.svg" width="30" height="30" align="absmiddle" alt=""> 接线与烧录　/　HARDWARE
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/board-dark.svg"><img src="docs/icons/board.svg" width="26" height="26" align="absmiddle" alt=""></picture> 接线与烧录　/　HARDWARE
 
 用带独立供电的 USB Hub 和三根数据线。进入 [mg24-audio-node](mg24-audio-node/)，使用 PlatformIO 的 SeeedStudio 平台，逐块连接并执行对应命令。三套环境共用 [main.cpp](mg24-audio-node/src/main.cpp)。
 
@@ -66,7 +66,7 @@
 
 <a id="score"></a>
 
-## <img src="docs/icons/mic.svg" width="30" height="30" align="absmiddle" alt=""> 现场校准与评分　/　SCORING
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/microphone-dark.svg"><img src="docs/icons/microphone.svg" width="26" height="26" align="absmiddle" alt=""></picture> 现场校准与评分　/　SCORING
 
 - 三点以赛道中心标线为圆心，等高等距、开孔朝向一致。三个角度覆盖 90°。移动过程中距离会变化，请统一路线、举持高度、方向、通过速度和发声时长。建议裁判在相同起点手动开计时。
 - 先用同一装置在中心重复三次，比较各路响应和总分，再走完全程复测。持续偏差时互换板位排查。底噪校准无法消除灵敏度差异、观众欢呼或背景音乐。现场扬声器请避免播放演示配乐。
@@ -75,7 +75,7 @@
 
 <a id="case"></a>
 
-## <img src="docs/icons/box.svg" width="30" height="30" align="absmiddle" alt=""> 圆角外壳　/　ENCLOSURE
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/enclosure-dark.svg"><img src="docs/icons/enclosure.svg" width="26" height="26" align="absmiddle" alt=""></picture> 圆角外壳　/　ENCLOSURE
 
 ![MG24 Sense 外壳](docs/images/enclosure.png)
 
