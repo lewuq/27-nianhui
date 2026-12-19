@@ -1,25 +1,39 @@
-# SEEED Studio　／　噪声节 2027
+![SEEED Studio · NOISE FEST 2027 噪声节](docs/cover.png)
 
-**三路声能 · 双屏现场 · 全离线运行**　　[English](#english)　·　[20 秒预告片](vedio/NoiseFest.mp4)　·　[Blender 工程](vedio/NoiseFest.blend)
+<p align="center"><a href="vedio/NoiseFest.mp4"><img src="docs/play.svg" width="26" height="26" align="absmiddle" alt=""> <b>20 秒预告</b></a>　 <a href="#show"><img src="docs/mix.svg" width="26" height="26" align="absmiddle" alt=""> <b>离线彩排</b></a>　 <a href="#input"><img src="docs/chip.svg" width="26" height="26" align="absmiddle" alt=""> <b>硬件接线</b></a>　 <a href="#results"><img src="docs/cup.svg" width="26" height="26" align="absmiddle" alt=""> <b>成绩导出</b></a>　 <a href="#case"><img src="docs/box.svg" width="26" height="26" align="absmiddle" alt=""> <b>打印外壳</b></a>　 <a href="#english"><img src="docs/code.svg" width="26" height="26" align="absmiddle" alt=""> <b>English</b></a></p>
+
+**三块麦克风，一块现场大屏。** 选手带着发声装置经过赛道，声浪随音量升高。裁判在另一块屏幕控制比赛，最后一秒结束，前三名自动上榜。
+
+> **想先看效果？** 下载工程后双击 [start.bat](console/start.bat)，选择「模拟演示」→「手动运行」。无需连接硬件，全程离线。
+
+<a id="stage"></a>
+
+## <img src="docs/wave.svg" width="30" height="30" align="absmiddle" alt=""> 现场大屏　/　STAGE
+
+**01　潮汐喷泉**　 ·　声浪抬升，粒子从浪尖喷出。
 
 ![潮汐喷泉](vedio/preview.jpg)
-
-三块 XIAO MG24 Sense 捕捉经过赛道的声音，后台负责校准、计时和排名。观众看到声浪、参赛者、可选计时、积分、峰值与前三名。采用 Seeed New Logo 2022 白色标志与本地 [Montserrat Bold](console/OFL.txt)，中文回退至微软雅黑粗体。
 
 | 02 · 轨道转盘 | 03 · 赛车仪表 |
 |---|---|
 | ![转盘](vedio/orbit.jpg) | ![赛车](vedio/gauge.jpg) |
 
-## 五分钟彩排
+<a id="show"></a>
+
+## <img src="docs/mix.svg" width="30" height="30" align="absmiddle" alt=""> 中控彩排　/　CONTROL
 
 1. Windows 安装 Python 3 和 Edge 或 Chrome 后，双击 [console/start.bat](console/start.bat)。若默认浏览器不支持串口，复制 http://127.0.0.1:8727/ 到 Edge。运行时无需互联网，保留启动窗口。
 2. 先用 **模拟演示**。点「打开大屏」，将独立窗口拖到扩展屏并按 F11。中控与大屏使用同一个浏览器配置文件，只开一个中控，保持中控可见。
 3. 输入不重复的队名或个人名，最多 10 字。点击队名选中，用箭头调整出场顺序。手动只跑一轮。自动从当前队伍跑至队尾，换场 5 秒。暂停冻结计分，取消放弃本轮。赛程可设 3–180 秒。大屏默认以细条表示进度，亦可选择数字或隐藏。设置自动保存。
-4. 比赛中可切换潮汐喷泉、轨道转盘、赛车仪表。动画幅度达到上限后积分仍能增长。队伍与成绩存储在当前浏览器本地，模拟与正式榜独立。同名重赛覆盖旧成绩，删除出场队伍保留历史排名。清空前请截图留档。
+4. 比赛中可切换潮汐喷泉、轨道转盘、赛车仪表。动画幅度达到上限后积分仍能增长。队伍与成绩存储在当前浏览器本地，模拟与正式榜独立。同名重赛覆盖旧成绩，删除出场队伍保留历史排名。清空前请[导出成绩](#results)。
 
 ![中控预览](vedio/control.png)
 
-## 成绩交接 / Results handoff
+[▶ 观看演示](vedio/NoiseFest.mp4)　 ·　[下载 Blender 工程](vedio/NoiseFest.blend)　 ·　[查看中控源码](console/)
+
+<a id="results"></a>
+
+## <img src="docs/cup.svg" width="30" height="30" align="absmiddle" alt=""> 成绩交接　/　RESULTS
 
 中控右侧「成绩榜」可导出当前模式所有已结算队伍。清榜前先下载。**正式交接只用 LIVE 文件**。以下文件直接来自演示榜下载测试。
 
@@ -36,7 +50,9 @@
 | 有效秒数 | seconds | 10 | 不含暂停 |
 | 结束时间UTC | finished_utc | 2027-01-15T08:00:00.000Z | UTC，旧版缺失时间留空或 null |
 
-## 接线与烧录
+<a id="input"></a>
+
+## <img src="docs/chip.svg" width="30" height="30" align="absmiddle" alt=""> 接线与烧录　/　HARDWARE
 
 用带独立供电的 USB Hub 和三根数据线。进入 Nian-Nosie，使用 PlatformIO 的 SeeedStudio 平台，逐块连接并执行对应命令。三套环境共用 [main.cpp](Nian-Nosie/src/main.cpp)。
 
@@ -48,14 +64,18 @@
 
 关闭串口监视器，切到正式收音，点三次「连接 USB」，分别授权三个串口。观察每路 ADC 均方根读数，保持正常环境底噪并停止发声装置，校准 3 秒。断流约 300 ms、编号冲突或中控严重卡顿会阻断正式比赛，本轮作废，恢复后重新校准。CLIP 表示检测到 ADC 边界值，模拟前级也可能提前失真。
 
-## 怎样保证比赛可比
+<a id="score"></a>
+
+## <img src="docs/mic.svg" width="30" height="30" align="absmiddle" alt=""> 现场校准与评分　/　SCORING
 
 - 三点以赛道中心标线为圆心，等高等距、开孔朝向一致。三个角度覆盖 90°。移动过程中距离会变化，请统一路线、举持高度、方向、通过速度和发声时长。建议裁判在相同起点手动开计时。
 - 先用同一装置在中心重复三次，比较各路响应和总分，再走完全程复测。持续偏差时互换板位排查。底噪校准无法消除灵敏度差异、观众欢呼或背景音乐。现场扬声器请避免播放演示配乐。
 - 每块板用 PC9 / PC8、1024 点 DMA，完成后停采、复制并重启，处理与下一次采集重叠，块间有短暂间隙。每块去直流，累计平方和，约 40 ms 上报一次。参见 [Seeed 麦克风示例](https://wiki.seeedstudio.com/xiao_mg24_sense_built_in_sensor/)。
 - 主机约每 40 ms 读取各路最近值，逐路减底噪功率并截零，三路等权平均得到 P。按有效比赛时间加权平均得到 M。积分为 **20 log₁₀(1 + √M)**，峰值取单次融合 P 换算后的最大值。按未舍入积分降序。相对积分适合现场游戏，无法代表校准声压级或人耳主观响度。三路没有硬件同步，不提供定位或录音。
 
-## 青色圆角外壳 / Cyan enclosure
+<a id="case"></a>
+
+## <img src="docs/box.svg" width="30" height="30" align="absmiddle" alt=""> 圆角外壳　/　ENCLOSURE
 
 ![MG24 Sense 外壳](3D-Machine/housing.png)
 
@@ -67,7 +87,9 @@
 - 已检查封闭网格、3MF 回读及官方 STEP 所含实体的交叠。官方模型未完整表示小元件。请先打印一套，检查 USB 插头、按键回弹与触发、螺丝咬合以及装壳前后收音差异。还未实物试装。
 - Rebuild with Python and `pip install cadquery trimesh networkx lxml`, then `python 3D-Machine/model.py`. For optional collision checks place the official STEP at the project root as `reference.log`. Print one headerless-board sample first. Use four M2 × 6 mm plastic tapping screws from below. Verify clearance, button travel and acoustic response before printing the other two sets.
 
-## NF1 USB serial
+<details>
+<summary><b>🔌　NF1 串口协议与数据帧　/　USB serial</b></summary>
+
 
 115200 8N1，ASCII，每行 LF 结束。允许尾部追加字段，新格式请升级版本。接入点为 [receive()](console/control.js)。
 
@@ -77,6 +99,8 @@ NF1,2,71,3010,4096,123.5000,42,0
 ```
 
 依次为设备号、递增序号、板端毫秒、样本数、去直流均方值、最大绝对偏差、触及 ADC 边界的次数。只发送特征量。桌面端使用 Web Serial，双屏通过 BroadcastChannel 通信。
+
+</details>
 
 ## English
 
@@ -90,9 +114,16 @@ NF1,2,71,3010,4096,123.5000,42,0
 
 **Export** completed standings from 成绩榜 using CSV for spreadsheets or JSON for software. Use LIVE for final results. DEMO is rehearsal only. See the [CSV](examples/demo.csv) and [JSON](examples/demo.json) examples. The timer supports a progress bar, digits or hidden mode.
 
-### Reproduction / 复现
+<details>
+<summary><b>🛠️　编译、测试与视频渲染　/　Reproduction</b></summary>
+
 
 - Firmware build / 编译　`cd Nian-Nosie` → `pio run`
 - Browser smoke test / 浏览器测试　`pip install playwright imageio-ffmpeg` → `python console/test_console.py` (Edge, simulated NF1 traffic)
 - Reel / 视频　Keep **NoiseFest.blend**, **canvas.mp4** and **pulse.wav** together in [vedio](vedio/). Blender 5.3 sequences the Canvas footage with fades and an original electronic cue. Run `python vedio/render.py --refresh` to regenerate from the UI on Windows. The 20-second 720p reel uses synthetic input and sample standings. Live three-board validation is pending.
 
+</details>
+
+---
+
+<p align="center"><b>SEEED STUDIO　 /　 NOISE FEST 2027</b><br>Seeed New Logo 2022　·　<a href="console/OFL.txt">Montserrat Bold</a>　·　<a href="#stage">↑ 返回大屏</a></p>
