@@ -22,13 +22,13 @@ def finish(o,color):
  o.data.materials.append(m)
 def aim(o):
  o.rotation_euler=(Vector((0,0,5))-o.location).to_track_quat('-Z','Y').to_euler()
-for part in ['Cover-cyan','Wave-blue','Base']:
+for part in ['Cover','Base']:
  bpy.ops.wm.stl_import(filepath=os.path.abspath(part+'.stl'))
  o=bpy.context.object
  if part!='Base':
     o.rotation_euler.x=math.pi
     o.location.z=10.6
- finish(o,(.003,.05,.64) if part=='Wave-blue' else (.012,.59,.6))
+ finish(o,(.012,.59,.6))
  mod=o.modifiers.new('Edge highlights','BEVEL')
  mod.width=.085
  mod.segments=3

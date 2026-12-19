@@ -51,15 +51,8 @@ for j in range(-2,3):
         y=-5.174+1.758*j
         if y<-8.25:continue
         lid=lid.cut(W('XY').polygon(6,1.72).extrude(3).rotate((0,0,0),(0,0,1),30).translate((x,y,8.7)))
-# Blue, flush waveform inlay. Upper face prints on the build surface.
-wave=None
-for i,h in enumerate([1.3,2.2,3.1,1.6,2.7,3.05,2.1,1.5,3.2,5.2,7.4,4.3,2.1,3.5,2.3,1.6,1.1]):
-    b=block((i-8)*1.28,1.25 if i<8 else .25,10,.82,h,.6,.38)
-    wave=b if wave is None else wave.union(b)
-plain=lid
-lid=lid.cut(wave)
-colors=['#12C9CA','#12C9CA','#0754E8']
-parts=[base,lid,wave]
+colors=['#12C9CA']*2
+parts=[base,lid]
 assert base.intersect(lid).val().Volume()<1e-6
 ref=Path('../reference.log')
 if ref.exists():
@@ -67,7 +60,7 @@ if ref.exists():
     for part in parts:
         print('STEP overlap mm3',sum(s.Volume() for s in part.intersect(pcb).solids().vals()))
 assembly=cq.Assembly()
-for name,part,rgb in zip(['Base','Cover','Signal'],parts,colors):
+for name,part,rgb in zip(['Base','Cover'],parts,colors):
     assembly.add(part,name=name,color=cq.Color(*[int(rgb[i:i+2],16)/255 for i in (1,3,5)]))
 assembly.export('MG24.step')
 def down(part):
@@ -80,19 +73,18 @@ def mesh(p,file):
     assert m.is_volume
     return m
 a=mesh(base,'Base.stl')
-b=mesh(down(plain),'Cover.stl')
-d=mesh(down(lid),'Cover-cyan.stl')
-e=mesh(down(wave),'Wave-blue.stl')
-# 3MF Core + base materials. Group the inlay with the cover.
+b=mesh(down(lid),'Cover.stl')
 def obj(i,m,color):
     v=''.join('<vertex x="%.7f" y="%.7f" z="%.7f"/>'%tuple(v) for v in m.vertices)
     f=''.join('<triangle v1="%d" v2="%d" v3="%d"/>'%tuple(t) for t in m.faces)
     return f'<object id="{i}" type="model" pid="1" pindex="{color}"><mesh><vertices>{v}</vertices><triangles>{f}</triangles></mesh></object>'
-xml="""<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><basematerials id="1"><base name="Cyan" displaycolor="#12C9CA"/><base name="Blue" displaycolor="#0754E8"/></basematerials>"""
-xml+=obj(2,a,0)+obj(3,d,0)+obj(4,e,1)
-xml+='''<object id="5" type="model"><components><component objectid="3"/><component objectid="4"/></components></object></resources><build><item objectid="2" transform="1 0 0 0 1 0 0 0 1 17 17 0"/><item objectid="5" transform="1 0 0 0 1 0 0 0 1 48 17 0"/></build></model>'''
+xml="""<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><basematerials id="1"><base name="Cyan" displaycolor="#12C9CA"/></basematerials>"""
+xml+=obj(2,a,0)+obj(3,b,0)
+xml+='''</resources><build><item objectid="2" transform="1 0 0 0 1 0 0 0 1 17 17 0"/><item objectid="3" transform="1 0 0 0 1 0 0 0 1 48 17 0"/></build></model>'''
 with zipfile.ZipFile('MG24.3mf','w',zipfile.ZIP_DEFLATED) as z:
     z.writestr('3D/3dmodel.model',xml)
     z.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
     z.writestr('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
-print(trimesh.load('MG24.3mf').bounds)
+scene=trimesh.load_scene('MG24.3mf')
+assert len(scene.geometry)==2 and all(m.is_volume for m in scene.geometry.values())
+print(scene.bounds)
