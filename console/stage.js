@@ -1,9 +1,9 @@
-const brand=new Image();brand.src='seeed.png'
+const brand=new Image();brand.src='seeed-logo.png'
 const c=document.querySelector('canvas'),g=c.getContext('2d')
 const lime='#c2ff40',white='#f5faf5',muted='#91a49f',mint='#35ffbd',tau=Math.PI*2
 const {sin,cos,exp,pow}=Math
 function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
-function label(s,x,y,size,color=white,align='left',weight=700,font='Arial'){
+function label(s,x,y,size,color=white,align='left'){
  g.fillStyle=color;g.textAlign=align;g.font='700 '+size+'px Montserrat, Microsoft YaHei, sans-serif';g.fillText(s,x,y)
 }
 function stroke(color,width=1){g.strokeStyle=color;g.lineWidth=width;g.stroke()}
@@ -64,7 +64,7 @@ function dial(t,v,race){
  }else{
   g.save();g.rotate(t*2);for(let i=0;i<3;i++){g.beginPath();g.arc(0,0,116,i*tau/3,i*tau/3+1.6);stroke(lime,3)}g.restore()
  }
- label(Math.round(v*100),0,18,80,white,'center',900,'Arial Black')
+ label(Math.round(v*100),0,18,80,white,'center')
  label('LEVEL  %',0,47,15,lime,'center')
  g.restore()
 }
@@ -84,7 +84,7 @@ function draw(s,t){
  rect(64,108,1472,1,'#40514d');rect(64,107,120,3,lime)
  label('参赛队伍    /    ON STAGE',64,159,17,lime)
 
- g.fillStyle=white;g.font='900 64px Microsoft YaHei';g.textAlign='left';g.fillText(s.name,64,239,490)
+ g.fillStyle=white;g.font='700 64px Montserrat, Microsoft YaHei, sans-serif';g.textAlign='left';g.fillText(s.name,64,239,490)
  if(s.clock!==2){
   const progress=Math.max(0,Math.min(1,s.left/(s.span||10000)))
   rect(1216,183,320,4,'#344440')
@@ -96,16 +96,16 @@ function draw(s,t){
  rect(0,720,1600,180,'#080e12');rect(64,720,1472,1,'#44534e')
  for(let i=0;i<14;i++)rect(64+i*10,719,6,3,lime)
  label('综合积分   /   SCORE',64,766,18,muted)
- label(s.score.toFixed(2),59,859,98,lime,'left',900,'Arial Black')
+ label(s.score.toFixed(2),59,859,98,lime,'left')
  label('峰值   /   PEAK',505,766,18,muted)
- label(s.peak.toFixed(2),501,853,68,white,'left',700,'Consolas')
+ label(s.peak.toFixed(2),501,853,68,white,'left')
  rect(862,753,1,110,'#344340')
  label('排行',910,792,26);label('TOP 03',910,825,16,lime)
  for(let i=0;i<3;i++){
   let row=s.top[i],y=765+i*44
   label('0'+(i+1),1060,y,21,i?muted:lime)
-  g.fillStyle=white;g.font='700 22px Microsoft YaHei';g.textAlign='left';g.fillText(row?.name||'—',1125,y,285)
-  label(row?row.score.toFixed(2):'—',1535,y,26,i?white:lime,'right',700,'Consolas')
+  g.fillStyle=white;g.font='700 22px Montserrat, Microsoft YaHei, sans-serif';g.textAlign='left';g.fillText(row?.name||'—',1125,y,285)
+  label(row?row.score.toFixed(2):'—',1535,y,26,i?white:lime,'right')
  }
 }
 let state={level:0,mode:'STANDBY',name:'等待开场',left:10000,theme:0,score:0,peak:0,top:[]},last=0,level=0

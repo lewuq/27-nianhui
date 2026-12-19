@@ -3,6 +3,8 @@
 **/.vscode/
 **/.pio/
 **/__pycache__/
-vedio/frames/
-vedio/output/
-3D-Machine/.deps/
+video/frames/
+video/output/
+enclosure/.deps/
+
+.local/

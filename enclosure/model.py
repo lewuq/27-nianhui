@@ -54,7 +54,7 @@ for j in range(-2,3):
 colors=['#12C9CA']*2
 parts=[base,lid]
 assert base.intersect(lid).val().Volume()<1e-6
-ref=Path('../reference.log')
+ref=Path('../.local/mg24-reference.step')
 if ref.exists():
     pcb=cq.importers.importStep(str(ref)).translate((-108.4612,72.876,3.2))
     for part in parts:
@@ -62,7 +62,7 @@ if ref.exists():
 assembly=cq.Assembly()
 for name,part,rgb in zip(['Base','Cover'],parts,colors):
     assembly.add(part,name=name,color=cq.Color(*[int(rgb[i:i+2],16)/255 for i in (1,3,5)]))
-assembly.export('MG24.step')
+assembly.export('mg24-enclosure.step')
 def down(part):
     return part.rotate((0,0,0),(1,0,0),180).translate((0,0,10.6))
 def mesh(p,file):
@@ -72,8 +72,8 @@ def mesh(p,file):
     print(file,m.is_volume,m.body_count,m.bounds)
     assert m.is_volume
     return m
-a=mesh(base,'Base.stl')
-b=mesh(down(lid),'Cover.stl')
+a=mesh(base,'mg24-base.stl')
+b=mesh(down(lid),'mg24-cover.stl')
 def obj(i,m,color):
     v=''.join('<vertex x="%.7f" y="%.7f" z="%.7f"/>'%tuple(v) for v in m.vertices)
     f=''.join('<triangle v1="%d" v2="%d" v3="%d"/>'%tuple(t) for t in m.faces)
@@ -81,10 +81,10 @@ def obj(i,m,color):
 xml="""<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><basematerials id="1"><base name="Cyan" displaycolor="#12C9CA"/></basematerials>"""
 xml+=obj(2,a,0)+obj(3,b,0)
 xml+='''</resources><build><item objectid="2" transform="1 0 0 0 1 0 0 0 1 17 17 0"/><item objectid="3" transform="1 0 0 0 1 0 0 0 1 48 17 0"/></build></model>'''
-with zipfile.ZipFile('MG24.3mf','w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile('mg24-enclosure.3mf','w',zipfile.ZIP_DEFLATED) as z:
     z.writestr('3D/3dmodel.model',xml)
     z.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
     z.writestr('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
-scene=trimesh.load_scene('MG24.3mf')
+scene=trimesh.load_scene('mg24-enclosure.3mf')
 assert len(scene.geometry)==2 and all(m.is_volume for m in scene.geometry.values())
 print(scene.bounds)

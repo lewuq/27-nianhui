@@ -179,7 +179,7 @@ function exportRank(format){
  JSON.stringify({schema:'NF-results-1',results:rows},null,2)
  const url=URL.createObjectURL(new Blob([data],{type:csv?'text/csv;charset=utf-8':'application/json'}))
  const a=document.createElement('a')
- a.download='NoiseFest-'+mode+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+format
+ a.download='noise-fest-'+mode.toLowerCase()+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+format
  a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 $('csv').onclick=()=>exportRank('csv')

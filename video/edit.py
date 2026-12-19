@@ -23,8 +23,8 @@ s.render.image_settings.file_format='PNG'
 s.render.image_settings.compression=5
 s.render.filepath='//output/'
 s.view_settings.view_transform='Standard'
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'NoiseFest.blend'),relative_remap=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'noise-fest.blend'),relative_remap=True)
 bpy.ops.file.make_paths_relative()
-bpy.ops.wm.save_as_mainfile(filepath=str(root/'NoiseFest.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=str(root/'noise-fest.blend'))
 bpy.ops.render.render(animation=True)
 

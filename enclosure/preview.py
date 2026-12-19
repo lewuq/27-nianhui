@@ -22,10 +22,10 @@ def finish(o,color):
  o.data.materials.append(m)
 def aim(o):
  o.rotation_euler=(Vector((0,0,5))-o.location).to_track_quat('-Z','Y').to_euler()
-for part in ['Cover','Base']:
+for part in ['mg24-cover','mg24-base']:
  bpy.ops.wm.stl_import(filepath=os.path.abspath(part+'.stl'))
  o=bpy.context.object
- if part!='Base':
+ if part!='mg24-base':
     o.rotation_euler.x=math.pi
     o.location.z=10.6
  finish(o,(.012,.59,.6))
@@ -45,6 +45,6 @@ for loc,power in [((-30,-30,48),38000),((15,40,35),46000),((50,-15,16),13000)]:
  l.data.energy=power
  l.data.size=35
  aim(l)
-s.render.filepath=os.path.abspath('housing.png')
+s.render.filepath=os.path.abspath('../docs/images/enclosure.png')
 bpy.ops.render.render(write_still=True)
 

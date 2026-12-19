@@ -17,9 +17,12 @@ with sync_playwright() as p:
     for kind in ('csv','json'):
         with a.expect_download() as event:
             a.click('#'+kind)
-        event.value.save_as('../examples/demo.'+kind)
-    assert '声波引擎' in Path('../examples/demo.csv').read_text('utf-8-sig')
+        event.value.save_as('../examples/demo-results.'+kind)
+    assert '声波引擎' in Path('../examples/demo-results.csv').read_text('utf-8-sig')
     assert a.evaluate("csvCell('=A1').includes(String.fromCharCode(39))")
+    a.evaluate("teams[0]='XIAO 超频队';results[0][0].name='Sonic 声波引擎';render()")
+    a.evaluate("document.fonts.ready")
+    assert a.evaluate('''[...document.querySelectorAll("body *")].filter(e=>e.offsetWidth&&e.textContent.trim()).every(e=>getComputedStyle(e).fontWeight==="700"&&getComputedStyle(e).fontFamily.startsWith("Montserrat"))''')
     a.fill('#team','测试')
     a.click('#add button')
     a.locator('#list .row').last.locator('button').nth(1).click()
@@ -38,7 +41,7 @@ with sync_playwright() as p:
     bounds=a.evaluate("Array.from(document.querySelectorAll('article'),el=>el.getBoundingClientRect().bottom)")
     print(bounds)
     assert max(bounds)<=900
-    a.screenshot(path='../vedio/control.png')
+    a.screenshot(path='../docs/images/control.png')
     a.wait_for_function("phase==='换场'")
     a.wait_for_function("selected===1",timeout=7500)
     a.click('#abort')
