@@ -11,6 +11,7 @@ s.render.fps=24
 s.frame_start=1
 s.frame_end=480
 seq=s.sequence_editor_create()
+seq.strips.new_sound('Pulse / 120 BPM',str(root/'pulse.wav'),2,1)
 movie=seq.strips.new_movie('SEEED   /   Canvas  •  24fps',str(root/'canvas.mp4'),1,1)
 for start,end in [(1,168),(169,312),(313,432),(433,480)]:
     s.timeline_markers.new(str(start),frame=start)
@@ -26,3 +27,4 @@ bpy.ops.wm.save_as_mainfile(filepath=str(root/'NoiseFest.blend'),relative_remap=
 bpy.ops.file.make_paths_relative()
 bpy.ops.wm.save_as_mainfile(filepath=str(root/'NoiseFest.blend'))
 bpy.ops.render.render(animation=True)
+

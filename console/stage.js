@@ -69,8 +69,7 @@ function draw(s,t){
  label(s.mode,1536,71,20,lime,'right')
  rect(64,108,1472,1,'#40514d');rect(64,107,120,3,lime)
  label('参赛队伍    /    ON STAGE',64,159,17,lime)
- g.save();g.font='900 64px Microsoft YaHei';g.scale(Math.min(1,510/g.measureText(s.name).width),1)
- g.restore()
+
  g.fillStyle=white;g.font='900 64px Microsoft YaHei';g.textAlign='left';g.fillText(s.name,64,239,490)
  label('剩余时间    /    TIME LEFT',1536,159,17,muted,'right')
  label((s.left/1000).toFixed(1),1536,240,80,white,'right',700,'Consolas')
@@ -87,7 +86,7 @@ function draw(s,t){
  for(let i=0;i<3;i++){
   let row=s.top[i],y=765+i*44
   label('0'+(i+1),1060,y,21,i?muted:lime)
-  label(row?.name||'—',1125,y,22)
+  g.fillStyle=white;g.font='700 22px Microsoft YaHei';g.textAlign='left';g.fillText(row?.name||'—',1125,y,285)
   label(row?row.score.toFixed(2):'—',1535,y,26,i?white:lime,'right',700,'Consolas')
  }
 }
@@ -101,3 +100,4 @@ if(!location.search){
  }
  requestAnimationFrame(animate)
 }
+

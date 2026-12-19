@@ -1,0 +1,63 @@
+# SEEED Studio　／　噪声节 2027
+
+**三路声能 · 双屏现场 · 全离线运行**　　[English](#english)　·　[20 秒预告片](vedio/NoiseFest.mp4)　·　[Blender 工程](vedio/NoiseFest.blend)
+
+![潮汐喷泉](vedio/preview.jpg)
+
+三块 XIAO MG24 Sense 捕捉经过赛道的声音，后台负责校准、计时和排名。观众看到声浪、参赛者、倒计时、积分、峰值与前三名。图形标志为本次活动绘制的三叶概念稿。
+
+## 五分钟彩排
+
+1. Windows 安装 Python 3 和 Edge 或 Chrome 后，双击 [console/start.bat](console/start.bat)。若默认浏览器不支持串口，复制 http://127.0.0.1:8727/ 到 Edge。运行时无需互联网，保留启动窗口。
+2. 先用 **模拟演示**。点「打开大屏」，将独立窗口拖到扩展屏并按 F11。中控与大屏使用同一个浏览器配置文件，只开一个中控，保持中控可见。
+3. 输入不重复的队名或个人名，最多 10 字。点击队名选中，用箭头调整出场顺序。手动只跑一轮。自动从当前队伍跑至队尾，换场 5 秒。暂停冻结计分，取消放弃本轮。计时可设 3–180 秒。
+4. 比赛中可切换潮汐喷泉、轨道转盘、赛车仪表。动画幅度达到上限后积分仍能增长。队伍与成绩存储在当前浏览器本地，模拟与正式榜独立。同名重赛覆盖旧成绩，删除出场队伍保留历史排名。清空前请截图留档。
+
+![中控预览](vedio/control.png)
+
+## 接线与烧录
+
+用带独立供电的 USB Hub 和三根数据线。进入 Nian-Nosie，使用 PlatformIO 的 SeeedStudio 平台，逐块连接并执行对应命令。三套环境共用 [main.cpp](Nian-Nosie/src/main.cpp)。
+
+| 机位 | NODE_ID | 烧录命令 |
+|---|---|---|
+| 左 −45° | 1 | `pio run -e left -t upload` |
+| 中 0° | 2 | `pio run -e center -t upload` |
+| 右 +45° | 3 | `pio run -e right -t upload` |
+
+关闭串口监视器，切到正式收音，点三次「连接 USB」，分别授权三个串口。观察每路 ADC 均方根读数，保持正常环境底噪并停止发声装置，校准 3 秒。断流约 300 ms、编号冲突或中控严重卡顿会阻断正式比赛，本轮作废，恢复后重新校准。CLIP 表示检测到 ADC 边界值，模拟前级也可能提前失真。
+
+## 怎样保证比赛可比
+
+- 三点以赛道中心标线为圆心，等高等距、开孔朝向一致。三个角度覆盖 90°。移动过程中距离会变化，请统一路线、举持高度、方向、通过速度和发声时长。建议裁判在相同起点手动开计时。
+- 先用同一装置在中心重复三次，比较各路响应和总分，再走完全程复测。持续偏差时互换板位排查。底噪校准无法消除灵敏度差异、观众欢呼或背景音乐。现场扬声器请避免播放演示配乐。
+- 每块板用 PC9 / PC8、1024 点 DMA，完成后停采、复制并重启，处理与下一次采集重叠，块间有短暂间隙。每块去直流，累计平方和，约 40 ms 上报一次。参见 [Seeed 麦克风示例](https://wiki.seeedstudio.com/xiao_mg24_sense_built_in_sensor/)。
+- 主机约每 40 ms 读取各路最近值，逐路减底噪功率并截零，三路等权平均得到 P。按有效比赛时间加权平均得到 M。积分为 **20 log₁₀(1 + √M)**，峰值取单次融合 P 换算后的最大值。按未舍入积分降序。相对积分适合现场游戏，无法代表校准声压级或人耳主观响度。三路没有硬件同步，不提供定位或录音。
+
+## NF1 USB serial
+
+115200 8N1，ASCII，每行 LF 结束。允许尾部追加字段，新格式请升级版本。接入点为 [receive()](console/control.js)。
+
+```text
+NF1,id,sequence,uptime_ms,sample_count,mean_square,peak_abs,rail_count
+NF1,2,71,3010,4096,123.5000,42,0
+```
+
+依次为设备号、递增序号、板端毫秒、样本数、去直流均方值、最大绝对偏差、触及 ADC 边界的次数。只发送特征量。桌面端使用 Web Serial，双屏通过 BroadcastChannel 通信。
+
+## English
+
+**Noise Fest 2027** turns three XIAO MG24 Sense microphones into a local competition scoreboard. The audience display includes a particle fountain, rotating ring and racing gauge. The operator handles the queue, timing and input monitoring.
+
+1. Install Python 3 and Edge or Chrome on Windows. Run `console/start.bat` and visit http://127.0.0.1:8727/ in that browser. No network connection is required during the event. Keep one controller visible. Click 打开大屏 and move the stage window to a second display. Press F11.
+2. Start in 模拟演示 (demo). Add unique names, reorder with arrows and click a team to select it. 手动运行 runs one round. 自动运行 advances every round with a five-second break. 暂停 pauses or resumes. Browser storage keeps demo and live rankings separate. A rerun replaces the previous score for that name.
+3. Flash each board separately using the table above from Nian-Nosie. Connect all three via a powered USB hub. Choose 正式收音 (live), grant each serial port access via 连接 USB and run 校准底噪 for three seconds without the contestant sound. Recalibrate after a dropout. Check for clipping.
+4. Mount all microphones at the same height and radius. Use the same route, pace, orientation and timing. Test repeated passes with a reference source. Ambient cheers and position can affect results. Background subtraction does not match microphone gains.
+5. NF1 sends AC mean square, absolute peak and rail counts over serial, with no raw audio. The controller subtracts each channel’s background power, clamps at zero, averages across channels and then across active time. The score is 20 log₁₀(1 + √M) for average power M. Peak uses the highest fused time slice. These are relative game points. Hardware synchronization and calibrated SPL measurement are outside this prototype.
+
+### Reproduction / 复现
+
+- Firmware build / 编译　`cd Nian-Nosie` → `pio run`
+- Browser smoke test / 浏览器测试　`pip install playwright imageio-ffmpeg` → `python console/test_console.py` (Edge, simulated NF1 traffic)
+- Reel / 视频　Keep **NoiseFest.blend**, **canvas.mp4** and **pulse.wav** together in [vedio](vedio/). Blender 5.3 sequences the Canvas footage with fades and an original electronic cue. Run `python vedio/render.py --refresh` to regenerate from the UI on Windows. The 20-second 720p reel uses synthetic input and sample standings. Live three-board validation is pending.
+
