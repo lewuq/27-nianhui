@@ -4,16 +4,37 @@
 
 ![潮汐喷泉](vedio/preview.jpg)
 
-三块 XIAO MG24 Sense 捕捉经过赛道的声音，后台负责校准、计时和排名。观众看到声浪、参赛者、倒计时、积分、峰值与前三名。图形标志为本次活动绘制的三叶概念稿。
+三块 XIAO MG24 Sense 捕捉经过赛道的声音，后台负责校准、计时和排名。观众看到声浪、参赛者、可选计时、积分、峰值与前三名。采用 Seeed New Logo 2022 白色标志与本地 [Montserrat Bold](console/OFL.txt)，中文回退至微软雅黑粗体。
+
+| 02 · 轨道转盘 | 03 · 赛车仪表 |
+|---|---|
+| ![转盘](vedio/orbit.jpg) | ![赛车](vedio/gauge.jpg) |
 
 ## 五分钟彩排
 
 1. Windows 安装 Python 3 和 Edge 或 Chrome 后，双击 [console/start.bat](console/start.bat)。若默认浏览器不支持串口，复制 http://127.0.0.1:8727/ 到 Edge。运行时无需互联网，保留启动窗口。
 2. 先用 **模拟演示**。点「打开大屏」，将独立窗口拖到扩展屏并按 F11。中控与大屏使用同一个浏览器配置文件，只开一个中控，保持中控可见。
-3. 输入不重复的队名或个人名，最多 10 字。点击队名选中，用箭头调整出场顺序。手动只跑一轮。自动从当前队伍跑至队尾，换场 5 秒。暂停冻结计分，取消放弃本轮。计时可设 3–180 秒。
+3. 输入不重复的队名或个人名，最多 10 字。点击队名选中，用箭头调整出场顺序。手动只跑一轮。自动从当前队伍跑至队尾，换场 5 秒。暂停冻结计分，取消放弃本轮。赛程可设 3–180 秒。大屏默认以细条表示进度，亦可选择数字或隐藏。设置自动保存。
 4. 比赛中可切换潮汐喷泉、轨道转盘、赛车仪表。动画幅度达到上限后积分仍能增长。队伍与成绩存储在当前浏览器本地，模拟与正式榜独立。同名重赛覆盖旧成绩，删除出场队伍保留历史排名。清空前请截图留档。
 
 ![中控预览](vedio/control.png)
+
+## 成绩交接 / Results handoff
+
+中控右侧「成绩榜」可导出当前模式所有已结算队伍。清榜前先下载。**正式交接只用 LIVE 文件**。以下文件直接来自演示榜下载测试。
+
+- [CSV 示例](examples/demo.csv) · UTF-8 BOM，适合 Excel / WPS。对可能触发公式的名称添加单引号保护。
+- [JSON 示例](examples/demo.json) · UTF-8，保留原队名。其他环节可读取 `schema = NF-results-1` 和 `results[]`。
+
+| CSV | JSON | 示例 | 含义 |
+|---|---|---|---|
+| 名次 | rank | 1 | 按原始积分降序，从 1 开始。完全同分按记录顺序 |
+| 模式 | mode | DEMO | DEMO 彩排，LIVE 正式 |
+| 队伍或个人 | name | 声波引擎 | 参赛名称 |
+| 综合积分 | score | 46.83 | 相对积分，最多两位小数 |
+| 峰值 | peak | 51.2 | 最高单窗积分 |
+| 有效秒数 | seconds | 10 | 不含暂停 |
+| 结束时间UTC | finished_utc | 2027-01-15T08:00:00.000Z | UTC，旧版缺失时间留空或 null |
 
 ## 接线与烧录
 
@@ -54,6 +75,8 @@ NF1,2,71,3010,4096,123.5000,42,0
 3. Flash each board separately using the table above from Nian-Nosie. Connect all three via a powered USB hub. Choose 正式收音 (live), grant each serial port access via 连接 USB and run 校准底噪 for three seconds without the contestant sound. Recalibrate after a dropout. Check for clipping.
 4. Mount all microphones at the same height and radius. Use the same route, pace, orientation and timing. Test repeated passes with a reference source. Ambient cheers and position can affect results. Background subtraction does not match microphone gains.
 5. NF1 sends AC mean square, absolute peak and rail counts over serial, with no raw audio. The controller subtracts each channel’s background power, clamps at zero, averages across channels and then across active time. The score is 20 log₁₀(1 + √M) for average power M. Peak uses the highest fused time slice. These are relative game points. Hardware synchronization and calibrated SPL measurement are outside this prototype.
+
+**Export** completed standings from 成绩榜 using CSV for spreadsheets or JSON for software. Use LIVE for final results. DEMO is rehearsal only. See the [CSV](examples/demo.csv) and [JSON](examples/demo.json) examples. The timer supports a progress bar, digits or hidden mode.
 
 ### Reproduction / 复现
 

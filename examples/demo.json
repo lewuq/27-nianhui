@@ -1,0 +1,32 @@
+{
+  "schema": "NF-results-1",
+  "results": [
+    {
+      "rank": 1,
+      "mode": "DEMO",
+      "name": "声波引擎",
+      "score": 46.83,
+      "peak": 51.2,
+      "seconds": 10,
+      "finished_utc": "2027-01-15T08:00:00.000Z"
+    },
+    {
+      "rank": 2,
+      "mode": "DEMO",
+      "name": "极光计划",
+      "score": 41.19,
+      "peak": 50.38,
+      "seconds": 10,
+      "finished_utc": "2027-01-15T08:00:15.000Z"
+    },
+    {
+      "rank": 3,
+      "mode": "DEMO",
+      "name": "边缘玩家",
+      "score": 38.07,
+      "peak": 42.3,
+      "seconds": 10,
+      "finished_utc": "2027-01-15T08:00:30.000Z"
+    }
+  ]
+}

@@ -41,6 +41,7 @@ function render(){
   $('list').append(row)
  })
  $('kind').textContent=real()?'LIVE':'DEMO'
+ $('csv').disabled=$('json').disabled=!ranking().length
  $('rank').replaceChildren()
  ranking().forEach(({name,score},i)=>{
   const row=document.createElement('div');row.className='row'
@@ -111,7 +112,7 @@ $('manual').onclick=()=>start(false)
 $('auto').onclick=()=>start(true)
 function finish(){
  const name=teams[selected]
- results[real()]=results[real()].filter(x=>x.name!==name).concat({name,score,peak})
+ results[real()]=results[real()].filter(x=>x.name!==name).concat({name,score,peak,seconds:elapsed/1000,finished:new Date().toISOString()})
  if(automatic&&selected+1<teams.length){phase='换场';remaining=5000}
  else phase='已结束'
  render()
@@ -148,9 +149,39 @@ function tick(){
   }
  }
  const status=paused?'暂停':phase
- $('status').textContent=status+(busy()?'  ·  '+(remaining/1000).toFixed(1)+' s':'')
+ $('status').textContent=status
  channel.postMessage({name:teams[selected]||'等待开场',mode:(real()?'LIVE':'DEMO')+'   /   '+status,
-  theme:$('theme').selectedIndex,left:busy()?remaining:phase==='已结束'?0:duration(),
+  clock:$('clock').selectedIndex,span:phase==='换场'?5000:phase==='校准中'?3000:duration(),theme:$('theme').selectedIndex,left:busy()?remaining:phase==='已结束'?0:duration(),
   level:paused||real()&&!healthy()?0:Math.min(1,points(power)/55),score,peak,top:ranking().slice(0,3)})
 }
+$('clock').selectedIndex=Number(localStorage.nfClock||0)
+$('clock').onchange=()=>localStorage.nfClock=$('clock').selectedIndex
+$('seconds').value=localStorage.nfSeconds||10
+$('seconds').onchange=()=>{ $('seconds').value=duration()/1000;localStorage.nfSeconds=$('seconds').value }
 render();setInterval(tick,40)
+
+// Spreadsheet formula protection for user-provided names.
+function csvCell(value){
+ let str=String(value??'')
+ if(/^[\s]*[=+@-]/.test(str))str="'"+str
+ return '"'+str.replaceAll('"','""')+'"'
+}
+function exportRank(format){
+ const mode=real()?'LIVE':'DEMO'
+ const rows=ranking().map((r,i)=>({
+  rank:i+1,mode,name:r.name,score:+r.score.toFixed(2),peak:+r.peak.toFixed(2),
+  seconds:r.seconds==null?null:+r.seconds.toFixed(3),finished_utc:r.finished??null
+ }))
+ if(!rows.length)return
+ const csv=format==='csv'
+ const data=csv?'\ufeff名次,模式,队伍或个人,综合积分,峰值,有效秒数,结束时间UTC\r\n'+
+ rows.map(r=>Object.values(r).map(csvCell).join(',')).join('\r\n'):
+ JSON.stringify({schema:'NF-results-1',results:rows},null,2)
+ const url=URL.createObjectURL(new Blob([data],{type:csv?'text/csv;charset=utf-8':'application/json'}))
+ const a=document.createElement('a')
+ a.download='NoiseFest-'+mode+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+format
+ a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+$('csv').onclick=()=>exportRank('csv')
+$('json').onclick=()=>exportRank('json')
+

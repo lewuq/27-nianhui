@@ -1,9 +1,10 @@
+const brand=new Image();brand.src='seeed.png'
 const c=document.querySelector('canvas'),g=c.getContext('2d')
 const lime='#c2ff40',white='#f5faf5',muted='#91a49f',mint='#35ffbd',tau=Math.PI*2
 const {sin,cos,exp,pow}=Math
 function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
 function label(s,x,y,size,color=white,align='left',weight=700,font='Arial'){
- g.fillStyle=color;g.textAlign=align;g.font=weight+' '+size+'px '+font+', Microsoft YaHei, sans-serif';g.fillText(s,x,y)
+ g.fillStyle=color;g.textAlign=align;g.font='700 '+size+'px Montserrat, Microsoft YaHei, sans-serif';g.fillText(s,x,y)
 }
 function stroke(color,width=1){g.strokeStyle=color;g.lineWidth=width;g.stroke()}
 function line(x,y,X,Y,color,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);stroke(color,w)}
@@ -34,6 +35,19 @@ function wave(t,v){
 }
 function dial(t,v,race){
  g.save();g.translate(800,race?572:450)
+ for(let k=0;k<2;k++){
+  const x=k?1:-1
+  for(let j=0;j<37;j++){
+   const h=10+v*(26+110*(.5+.5*sin(j*.43+t*4)))*sin(j/37*Math.PI)
+   rect(x*(454+j*7),-h/2,3,h,j/37<v?mint:'#344346')
+  }
+ }
+ if(!race){
+  for(let j=0;j<150;j++){
+   g.save();g.rotate(j*tau/150-t*.25)
+   rect(275,0,j%5?4:13,2,j%5?'#65837c':white);g.restore()
+  }
+ }
  let n=race?95:180,r=race?288:150
  for(let i=0;i<n;i++){
   const a=race?Math.PI*(1+i/(n-1)):tau*i/n
@@ -57,22 +71,26 @@ function dial(t,v,race){
 function draw(s,t){
  let v=s.level
  rect(0,0,1600,900,'#060a0e')
- glow(800,480,710,'#103e36');glow(1300,640,530,'#20204b')
+ glow(800,480,710,'#103e36');glow(770,550,440,'#074f4655');glow(1300,640,530,'#20204b')
  for(let x=0;x<1600;x+=50)rect(x,0,1,900,'#b6fafa09')
  for(let y=0;y<900;y+=50)rect(0,y,1600,1,'#b6fafa09')
- // Custom three-leaf mark
- for(let i=-1;i<=1;i++){
-  g.save();g.translate(83,81);g.rotate(i*.83);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-19,-20,0,-45);g.quadraticCurveTo(19,-20,0,0);g.fillStyle=lime;g.fill();g.restore()
+ if(brand.naturalWidth)g.drawImage(brand,64,31,225,48.75)
+ for(let i=0;i<41;i++){
+  const h=4+Math.abs(Math.sin(i*2.4+t*3))*v*26
+  rect(328+i*4,58-h/2,2,h,i/41<v?lime:'#304047')
  }
- label('SEEED',128,73,36,white,'left',900,'Arial Black');label('Studio',266,73,30)
  label('噪 声 节   /   NOISE FEST   2027',800,71,24,white,'center')
  label(s.mode,1536,71,20,lime,'right')
  rect(64,108,1472,1,'#40514d');rect(64,107,120,3,lime)
  label('参赛队伍    /    ON STAGE',64,159,17,lime)
 
  g.fillStyle=white;g.font='900 64px Microsoft YaHei';g.textAlign='left';g.fillText(s.name,64,239,490)
- label('剩余时间    /    TIME LEFT',1536,159,17,muted,'right')
- label((s.left/1000).toFixed(1),1536,240,80,white,'right',700,'Consolas')
+ if(s.clock!==2){
+  const progress=Math.max(0,Math.min(1,s.left/(s.span||10000)))
+  rect(1216,183,320,4,'#344440')
+  rect(1216,183,320*progress,4,mint)
+  if(s.clock===1)label((s.left/1000).toFixed(1)+' s',1536,164,32,white,'right')
+ }
  label(['01   ／   TIDAL FLUX','02   ／   ORBIT','03   ／   OVERDRIVE'][s.theme],65,285,16,muted)
  if(!s.theme)wave(t,v);else dial(t,v,s.theme===2)
  rect(0,720,1600,180,'#080e12');rect(64,720,1472,1,'#44534e')
@@ -98,6 +116,6 @@ if(!location.search){
   level+=(state.level-level)*.16
   draw({...state,level},t/1000);requestAnimationFrame(animate)
  }
- requestAnimationFrame(animate)
+ document.fonts.load('700 24px Montserrat').then(()=>requestAnimationFrame(animate))
 }
 
